@@ -46,8 +46,7 @@ data/REFAVS/
 ├── metadata.csv
 ├── media/<media_id>/
 │   ├── frames/{0..9}.jpg
-│   ├── audio.wav
-│   └── audio.npy
+│   └── audio.wav
 └── gt_mask/<media_id>/fid_<fid>/{00000..00009}.png
 ```
 
@@ -65,7 +64,7 @@ The `--revision` value fixes the text encoder to the version used for the releas
 
 ### Audio feature extraction
 
-Use the dataset's existing `audio.npy` files, or regenerate VGGish features from WAV files:
+Extract VGGish audio features from the WAV files:
 
 ```bash
 bash scripts/extract_audio_features.sh \
@@ -73,7 +72,7 @@ bash scripts/extract_audio_features.sh \
   --media-dir data/REFAVS/media --output-dir audio_features
 ```
 
-The audio extractor downloads the pretrained VGGish weights and produces ten 128-dimensional embeddings per clip. Both extractors require a new output directory.
+The audio extractor downloads the pretrained VGGish weights and saves ten 128-dimensional embeddings per clip to `audio_features/features/<media_id>/audio.npy`, together with a feature manifest. Both extractors require a new output directory.
 
 ## Evaluation
 
@@ -83,16 +82,17 @@ Download the released TSAM checkpoint from [Hugging Face](https://huggingface.co
 python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='abdurad/TSAM', filename='tsam_vit_b.pt', local_dir='checkpoints')"
 ```
 
-If the model repository is private, authenticate with a Hugging Face token that has access before downloading. Evaluate one checkpoint on the seen, unseen, and null test splits:
+<!-- If the model repository is private, authenticate with a Hugging Face token that has access before downloading. --> Evaluate one checkpoint on the seen, unseen, and null test splits:
 
 ```bash
 NUM_GPUS=1 bash scripts/evaluate_tsam.sh \
   --checkpoint checkpoints/tsam_vit_b.pt \
   --data-dir data/REFAVS --text-features-dir text_features \
+  --audio-features-dir audio_features \
   --output-dir runs/evaluation
 ```
 
-Add `--audio-features-dir audio_features` to use regenerated audio features. Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
+Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
 
 | Released checkpoint | Seen J (%) | Seen F | Unseen J (%) | Unseen F | Null S ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -110,13 +110,17 @@ curl -L https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth \
   -o checkpoints/sam_vit_b_01ec64.pth
 ```
 
-Set your paths in [configs/tsam.yaml](configs/tsam.yaml). If you regenerated audio features, set `audio_features_dir: audio_features`; otherwise keep it `null`.
+Set your dataset and feature paths in [configs/tsam.yaml](configs/tsam.yaml), including `audio_features_dir: audio_features` for the extracted audio features.
 
 ```bash
 NUM_GPUS=8 bash scripts/train_tsam.sh --output-dir runs/train
 ```
 
+<!--
 The default configuration trains for 15 epochs with batch size 1 per GPU, five audio queries, and four temporal blocks. Validation IoU selects `runs/train/best.pt`; the final checkpoint is saved as `runs/train/last.pt`. Changing the GPU count changes the effective batch size. Training and evaluation require new output directories inside this repository.
+-->
+
+Under construction.
 
 ## Acknowledgements
 
