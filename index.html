@@ -60,20 +60,24 @@
               TSAM:Temporal SAM Augmented with<br>Multimodal Prompts for Referring<br>Audio-Visual Segmentation
             </h1>
             <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
               <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Abduljalil Radman</a></sup>,</span>
-                <span class="author-block">
-                  <a href="SECOND AUTHOR PERSONAL LINK" target="_blank">Jorma Laaksonen</a></sup>,</span>
-                  <span class="author-block">
-                    <!-- <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Third Author</a> -->
-                  </span>
-                  </div>
+                <a href="https://www.aalto.fi/en/people/abduljalil-saif" target="_blank" rel="noopener noreferrer">Abduljalil Radman</a>
+              </span>
+              <span aria-hidden="true"> &amp; </span>
+              <span class="author-block">
+                <a href="https://www.aalto.fi/en/people/jorma-laaksonen" target="_blank" rel="noopener noreferrer">Jorma Laaksonen</a>
+              </span>
+            </div>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block">Aalto University, Finland<br>CVPR2025</span>
-                    <span class="eql-cntrb"><small><br><sup></sup></small></span>
-                  </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Aalto University, Finland</span>
+            </div>
+            <div style="margin-top: 12px; text-align: center;">
+              <span class="is-size-5" style="position: relative; display: inline-block; line-height: 48px;">
+                CVPR2025
+                <img src="static/images/cvpr2025-logo.png" alt="CVPR 2025 logo" style="position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); height: 48px; width: auto; max-width: none;">
+              </span>
+            </div>
 
                   <div class="column has-text-centered">
                     <div class="publication-links">
@@ -110,6 +114,16 @@
                   </a>
                 </span>
 
+                <span class="link-block">
+                  <a href="https://huggingface.co/abdurad/TSAM" target="_blank" rel="noopener noreferrer"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-download" aria-hidden="true"></i>
+                    </span>
+                    <span>Model Weights</span>
+                  </a>
+                </span>
+
                 <!-- ArXiv abstract Link 
                 <span class="link-block">
                   <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
@@ -133,13 +147,13 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <video poster="" id="tree" autoplay controls muted loop height="100%">
-        <!-- Your video here -->
-        <source src="static/videos/sample.mp4"
-        type="video/mp4">
+      <video id="tsam-demo" controls loop playsinline preload="metadata" style="width: 100%; height: auto;">
+        <source src="static/videos/tsam_ambulance_overlay_full.mp4?v=3" type="video/mp4">
+        Your browser does not support embedded video.
+        <a href="static/videos/tsam_ambulance_overlay_full.mp4">Download the TSAM demonstration.</a>
       </video>
       <h2 class="subtitle has-text-centered">
-        Page under construction. Here is an example; more videos will be uploaded soon. 
+        “The object that keeps making sound at all times.” Original video (left) and TSAM segmentation (right).
       </h2>
     </div>
   </div>
