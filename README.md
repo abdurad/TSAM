@@ -32,10 +32,10 @@ git clone https://github.com/abdurad/TSAM.git
 cd TSAM
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-audio.txt
+pip install -r requirements.txt
 ```
 
-Tested with Python 3.12 and PyTorch 2.9.1. Install matching PyTorch, TorchVision, and TorchAudio builds for your CUDA or ROCm system. `requirements-audio.txt` includes the base requirements and audio extraction dependencies.
+Tested with Python 3.12 and PyTorch 2.9.1. Install matching PyTorch, TorchVision, and TorchAudio builds for your CUDA or ROCm system.
 
 ## Feature extraction
 
@@ -51,7 +51,9 @@ data/REFAVS/
 └── gt_mask/<media_id>/fid_<fid>/{00000..00009}.png
 ```
 
-**Text.** Extract DistilRoBERTa features for the complete metadata, using the revision associated with the released checkpoint:
+### Text feature extraction
+
+Extract DistilRoBERTa features for the complete metadata, using the revision associated with the released checkpoint:
 
 ```bash
 bash scripts/extract_text_features.sh \
@@ -59,7 +61,11 @@ bash scripts/extract_text_features.sh \
   --revision fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b --device cuda
 ```
 
-**Audio.** Use the dataset's existing `audio.npy` files, or regenerate VGGish features from WAV files:
+The `--revision` value fixes the text encoder to the version used for the released checkpoint. `--device cuda` uses a CUDA or ROCm GPU; use `--device cpu` for CPU extraction.
+
+### Audio feature extraction
+
+Use the dataset's existing `audio.npy` files, or regenerate VGGish features from WAV files:
 
 ```bash
 bash scripts/extract_audio_features.sh \
