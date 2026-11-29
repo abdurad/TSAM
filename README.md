@@ -1,6 +1,5 @@
 <div align="center">
 
-# TSAM
 
 ### Temporal SAM Augmented with Multimodal Prompts<br>for Referring Audio-Visual Segmentation
 
@@ -17,6 +16,8 @@ Aalto University, Finland
 [Installation](#installation) · [Feature extraction](#feature-extraction) · [Evaluation](#evaluation) · [Training](#training) · [Citation](#citation)
 
 </div>
+
+This is the official implementation of **TSAM: Temporal SAM Augmented with Multimodal Prompts for Referring Audio-Visual Segmentation**.
 
 TSAM segments the object described by a referring expression using video, audio, and text. It extends SAM with a temporal branch and multimodal sparse and dense prompts.
 
