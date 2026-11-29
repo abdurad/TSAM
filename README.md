@@ -17,9 +17,7 @@ Aalto University, Finland
 
 </div>
 
-This is the official implementation of **TSAM: Temporal SAM Augmented with Multimodal Prompts for Referring Audio-Visual Segmentation**.
-
-TSAM segments the object described by a referring expression using video, audio, and text. It extends SAM with a temporal branch and multimodal sparse and dense prompts.
+This is the official implementation of **TSAM: Temporal SAM Augmented with Multimodal Prompts for Referring Audio-Visual Segmentation**. TSAM segments the object described by a referring expression using video, audio, and text. It extends SAM with a temporal branch and multimodal sparse and dense prompts.
 
 <p align="center">
   <img src="static/images/pipeline.jpg" alt="TSAM architecture: temporal modeling and multimodal prompts" width="100%">
