@@ -90,13 +90,13 @@ NUM_GPUS=1 bash scripts/evaluate_tsam.sh \
   --output-dir runs/evaluation
 ```
 
-Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
+<!-- Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
 
 | Released checkpoint | Seen J (%) | Seen F | Unseen J (%) | Unseen F | Null S ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | TSAM (ViT-B) | 62.93 | 0.747 | 54.65 | 0.705 | 0.014 |
 
-The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017.
+The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017. -->
 
 ## Training
 
