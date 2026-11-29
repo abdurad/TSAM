@@ -50,7 +50,7 @@ data/REFAVS/
 
 ### Text feature extraction
 
-Extract DistilRoBERTa features for the complete metadata, using the revision associated with the released checkpoint:
+Extract text features for the complete metadata, using the revision associated with the released checkpoint:
 
 ```bash
 bash scripts/extract_text_features.sh \
@@ -62,7 +62,7 @@ The `--revision` value fixes the text encoder to the version used for the releas
 
 ### Audio feature extraction
 
-Extract VGGish audio features from the WAV files:
+Extract audio features from the WAV files:
 
 ```bash
 bash scripts/extract_audio_features.sh \
@@ -70,17 +70,17 @@ bash scripts/extract_audio_features.sh \
   --media-dir data/REFAVS/media --output-dir audio_features
 ```
 
-The audio extractor downloads the pretrained VGGish weights and saves ten 128-dimensional embeddings per clip to `audio_features/features/<media_id>/audio.npy`, together with a feature manifest. Both extractors require a new output directory.
+The audio extractor downloads the pretrained VGGish weights and saves ten 128-dimensional embeddings per clip to `audio_features/features/<media_id>/audio.npy`.
 
 ## Evaluation
 
-Download the released TSAM checkpoint from [Hugging Face](https://huggingface.co/abdurad/TSAM):
+Download the TSAM checkpoint from [Hugging Face](https://huggingface.co/abdurad/TSAM):
 
 ```bash
 python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='abdurad/TSAM', filename='tsam_vit_b.pt', local_dir='checkpoints')"
 ```
 
-<!-- If the model repository is private, authenticate with a Hugging Face token that has access before downloading. --> Evaluate one checkpoint on the seen, unseen, and null test splits:
+Evaluate on the seen, unseen, and null test splits:
 
 ```bash
 NUM_GPUS=1 bash scripts/evaluate_tsam.sh \
@@ -96,7 +96,7 @@ Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation
 | --- | ---: | ---: | ---: | ---: | ---: |
 | TSAM (ViT-B) | 62.93 | 0.747 | 54.65 | 0.705 | 0.014 |
 
-These results are for the released checkpoint selected at epoch 13. The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017.
+The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017.
 
 ## Training
 
