@@ -100,25 +100,13 @@ The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S
 
 ## Training
 
-Download the original [SAM ViT-B weights](https://github.com/facebookresearch/segment-anything):
-
-```bash
-mkdir -p checkpoints
-curl -L https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth \
-  -o checkpoints/sam_vit_b_01ec64.pth
-```
-
-Set your dataset and feature paths in [configs/tsam.yaml](configs/tsam.yaml), including `audio_features_dir: audio_features` for the extracted audio features.
+Download the original SAM ViT-B checkpoint (`sam_vit_b_01ec64.pth`) from the [official SAM repository](https://github.com/facebookresearch/segment-anything#model-checkpoints) and place it at `checkpoints/sam_vit_b_01ec64.pth`. Set Ref-AVS dataset and feature paths in [configs/tsam.yaml](configs/tsam.yaml).
 
 ```bash
 NUM_GPUS=8 bash scripts/train_tsam.sh --output-dir runs/train
 ```
 
-<!--
-The default configuration trains for 15 epochs with batch size 1 per GPU, five audio queries, and four temporal blocks. Validation IoU selects `runs/train/best.pt`; the final checkpoint is saved as `runs/train/last.pt`. Changing the GPU count changes the effective batch size. Training and evaluation require new output directories inside this repository.
--->
-
-Under construction.
+Code is coming soon.
 
 ## Acknowledgements
 
