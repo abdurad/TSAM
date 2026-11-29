@@ -1,53 +1,135 @@
-# Academic Project Page Template
-This is an academic paper project page template.
+<div align="center">
 
+# TSAM
 
-Example project pages built using this template are:
-- https://horwitz.ai/probex
-- https://vision.huji.ac.il/probegen
-- https://horwitz.ai/mother
-- https://horwitz.ai/spectral_detuning
-- https://vision.huji.ac.il/ladeda
-- https://vision.huji.ac.il/dsire
-- https://horwitz.ai/podd
-- https://dreamix-video-editing.github.io
-- https://horwitz.ai/conffusion
-- https://horwitz.ai/3d_ads/
-- https://vision.huji.ac.il/ssrl_ad
-- https://vision.huji.ac.il/deepsim
+### Temporal SAM Augmented with Multimodal Prompts<br>for Referring Audio-Visual Segmentation
 
+**CVPR 2025**
 
+[Abduljalil Radman](https://www.aalto.fi/en/people/abduljalil-saif) & [Jorma Laaksonen](https://www.aalto.fi/en/people/jorma-laaksonen)<br>
+Aalto University, Finland
 
-## Start using the template
-To start using the template click on `Use this Template`.
+[![Paper](https://img.shields.io/badge/Paper-CVPR%202025-b31b1b)](https://openaccess.thecvf.com/content/CVPR2025/papers/Radman_TSAM_Temporal_SAM_Augmented_with_Multimodal_Prompts_for_Referring_Audio-Visual_CVPR_2025_paper.pdf)
+[![Project Page](https://img.shields.io/badge/Project-Page-3273dc)](https://abdurad.github.io/TSAM/)
+[![Model Weights](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20Weights-ffd21e)](https://huggingface.co/abdurad/TSAM)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 
-The template uses html for controlling the content and css for controlling the style. 
-To edit the websites contents edit the `index.html` file. It contains different HTML "building blocks", use whichever ones you need and comment out the rest.  
+[Installation](#installation) · [Feature extraction](#feature-extraction) · [Evaluation](#evaluation) · [Training](#training) · [Citation](#citation)
 
-**IMPORTANT!** Make sure to replace the `favicon.ico` under `static/images/` with one of your own, otherwise your favicon is going to be a dreambooth image of me.
+</div>
 
-## Components
-- Teaser video
-- Images Carousel
-- Youtube embedding
-- Video Carousel
-- PDF Poster
-- Bibtex citation
+TSAM segments the object described by a referring expression using video, audio, and text. It extends SAM with a temporal branch and multimodal sparse and dense prompts.
 
-## Tips:
-- The `index.html` file contains comments instructing you what to replace, you should follow these comments.
-- The `meta` tags in the `index.html` file are used to provide metadata about your paper 
-(e.g. helping search engine index the website, showing a preview image when sharing the website, etc.)
-- The resolution of images and videos can usually be around 1920-2048, there rarely a need for better resolution that take longer to load. 
-- All the images and videos you use should be compressed to allow for fast loading of the website (and thus better indexing by search engines). For images, you can use [TinyPNG](https://tinypng.com), for videos you can need to find the tradeoff between size and quality.
-- When using large video files (larger than 10MB), it's better to use youtube for hosting the video as serving the video from the website can take time.
-- Using a tracker can help you analyze the traffic and see where users came from. [statcounter](https://statcounter.com) is a free, easy to use tracker that takes under 5 minutes to set up. 
-- This project page can also be made into a github pages website.
-- Replace the favicon to one of your choosing (the default one is of the Hebrew University). 
-- Suggestions, improvements and comments are welcome, simply open an issue or contact me. You can find my contact information at [https://horwitz.ai](https://horwitz.ai)
+<p align="center">
+  <img src="static/images/pipeline.jpg" alt="TSAM architecture: temporal modeling and multimodal prompts" width="100%">
+</p>
 
-## Acknowledgments
-Parts of this project page were adopted from the [Nerfies](https://nerfies.github.io/) page.
+## Installation
 
-## Website License
-<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+```bash
+git clone https://github.com/abdurad/TSAM.git
+cd TSAM
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-audio.txt
+```
+
+Tested with Python 3.12 and PyTorch 2.9.1. Install matching PyTorch, TorchVision, and TorchAudio builds for your CUDA or ROCm system. `requirements-audio.txt` includes the base requirements and audio extraction dependencies.
+
+## Feature extraction
+
+Download the dataset and official metadata following [Ref-AVS](https://github.com/GeWu-Lab/Ref-AVS), and keep this layout:
+
+```text
+data/REFAVS/
+├── metadata.csv
+├── media/<media_id>/
+│   ├── frames/{0..9}.jpg
+│   ├── audio.wav
+│   └── audio.npy
+└── gt_mask/<media_id>/fid_<fid>/{00000..00009}.png
+```
+
+**Text.** Extract DistilRoBERTa features for the complete metadata, using the revision associated with the released checkpoint:
+
+```bash
+bash scripts/extract_text_features.sh \
+  --metadata data/REFAVS/metadata.csv --output-dir text_features \
+  --revision fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b --device cuda
+```
+
+**Audio.** Use the dataset's existing `audio.npy` files, or regenerate VGGish features from WAV files:
+
+```bash
+bash scripts/extract_audio_features.sh \
+  --metadata data/REFAVS/metadata.csv \
+  --media-dir data/REFAVS/media --output-dir audio_features
+```
+
+The audio extractor downloads the pretrained VGGish weights and produces ten 128-dimensional embeddings per clip. Both extractors require a new output directory.
+
+## Evaluation
+
+Download the released TSAM checkpoint from [Hugging Face](https://huggingface.co/abdurad/TSAM):
+
+```bash
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='abdurad/TSAM', filename='tsam_vit_b.pt', local_dir='checkpoints')"
+```
+
+If the model repository is private, authenticate with a Hugging Face token that has access before downloading. Evaluate one checkpoint on the seen, unseen, and null test splits:
+
+```bash
+NUM_GPUS=1 bash scripts/evaluate_tsam.sh \
+  --checkpoint checkpoints/tsam_vit_b.pt \
+  --data-dir data/REFAVS --text-features-dir text_features \
+  --output-dir runs/evaluation
+```
+
+Add `--audio-features-dir audio_features` to use regenerated audio features. Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
+
+| Released checkpoint | Seen J (%) | Seen F | Unseen J (%) | Unseen F | Null S ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TSAM (ViT-B) | 62.93 | 0.747 | 54.65 | 0.705 | 0.014 |
+
+These results are for the released checkpoint selected at epoch 13. The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017.
+
+## Training
+
+Download the original SAM ViT-B weights:
+
+```bash
+mkdir -p checkpoints
+curl -L https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth \
+  -o checkpoints/sam_vit_b_01ec64.pth
+```
+
+Set your paths in [configs/tsam.yaml](configs/tsam.yaml). If you regenerated audio features, set `audio_features_dir: audio_features`; otherwise keep it `null`.
+
+```bash
+NUM_GPUS=8 bash scripts/train_tsam.sh --output-dir runs/train
+```
+
+The default configuration trains for 15 epochs with batch size 1 per GPU, five audio queries, and four temporal blocks. Validation IoU selects `runs/train/best.pt`; the final checkpoint is saved as `runs/train/last.pt`. Changing the GPU count changes the effective batch size. Training and evaluation require new output directories inside this repository.
+
+## Acknowledgements
+
+We thank the authors of [Ref-AVS](https://github.com/GeWu-Lab/Ref-AVS) for making their dataset and code publicly available, and the authors of [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything) for releasing the model and implementation that TSAM builds on. Audio feature extraction uses the VGGish implementation from [TorchAudio](https://github.com/pytorch/audio).
+
+## License
+
+The implementation is released under the [Apache License 2.0](LICENSE). Upstream components retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md) and [licenses](licenses/). The project website retains its separate attribution and license notice.
+
+## Citation
+
+If you use TSAM in your research, please cite:
+
+```bibtex
+@InProceedings{Radman_2025_CVPR,
+  author    = {Radman, Abduljalil and Laaksonen, Jorma},
+  title     = {TSAM: Temporal SAM Augmented with Multimodal Prompts for Referring Audio-Visual Segmentation},
+  booktitle = {Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR)},
+  month     = {June},
+  year      = {2025},
+  pages     = {23947-23956}
+}
+```
