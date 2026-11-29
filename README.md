@@ -100,7 +100,7 @@ The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S
 
 ## Training
 
-Download the original [SAM ViT-B weights] (https://github.com/facebookresearch/segment-anything):
+Download the original [SAM ViT-B weights](https://github.com/facebookresearch/segment-anything):
 
 ```bash
 mkdir -p checkpoints
