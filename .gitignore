@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+/data/
+/checkpoints/
+/text_features/
+/audio_features/
+/runs/
+/logs/
+*.pt
+*.pth
+*.npy
+*.npz
+.env
+/tests/

@@ -1,0 +1,5 @@
+{
+  "source_url": "https://raw.githubusercontent.com/pytorch/audio/v2.5.1/src/torchaudio/prototype/pipelines/_vggish/_vggish_impl.py",
+  "tag": "v2.5.1",
+  "sha256": "12fa5b371e281e4ed9afb2d0a3e735f755d10cbba4963ddd64b8b62e0ae97bfd"
+}

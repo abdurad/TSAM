@@ -1,0 +1,11 @@
+data_dir: data/REFAVS
+text_features_dir: text_features
+audio_features_dir: audio_features
+sam_checkpoint: checkpoints/sam_vit_b_01ec64.pth
+training:
+  epochs: 15
+  batch_size: 1
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  num_workers: 4
+  seed: 42
