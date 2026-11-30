@@ -25,14 +25,12 @@ This is the official implementation of **TSAM: Temporal SAM Augmented with Multi
 
 ## Installation
 
-Tested with Python 3.12 and PyTorch 2.9.1+rocm6.4 on AMD GPUs. A fresh installation from these requirements and NVIDIA CUDA execution have not yet been validated.
-
 ```bash
 git clone https://github.com/abdurad/TSAM.git
 cd TSAM
 python3.12 -m venv .venv
 source .venv/bin/activate
-# Install the GPU builds described below before installing the requirements.
+## Requirements:
 pip install -r requirements.txt
 ```
 
