@@ -50,13 +50,11 @@ data/REFAVS/
 
 ### Text feature extraction
 
-Extract text features for the complete metadata, using the revision associated with the released checkpoint:
+Extract text features for the complete metadata:
 
 ```bash
 bash scripts/extract_text_features.sh
 ```
-
-The script pins the text encoder revision used for the released checkpoint. It selects GPU extraction with `--device cuda`; edit this to `--device cpu` for CPU extraction.
 
 ### Audio feature extraction
 
@@ -65,8 +63,6 @@ Extract audio features from the WAV files:
 ```bash
 bash scripts/extract_audio_features.sh
 ```
-
-The audio extractor downloads the pretrained VGGish weights and saves ten 128-dimensional embeddings per clip to `audio_features/features/<media_id>/audio.npy`.
 
 ## Evaluation
 
@@ -102,7 +98,7 @@ Training uses **eight AMD GPUs in a distributed setup**, as described in Section
 NUM_GPUS=8 bash scripts/train_tsam.sh
 ```
 
-For one GPU, use `NUM_GPUS=1 bash scripts/train_tsam.sh`. This code path is supported, but a full single-GPU training run has not been validated. It changes the effective batch size and does not match the eight-AMD-GPU training setup.
+For one GPU, use `NUM_GPUS=1 bash scripts/train_tsam.sh`.
 
 
 ## Acknowledgements
