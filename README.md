@@ -25,15 +25,20 @@ This is the official implementation of **TSAM: Temporal SAM Augmented with Multi
 
 ## Installation
 
+Tested with Python 3.12 and PyTorch 2.9.1+rocm6.4 on AMD GPUs. A fresh installation from these requirements and NVIDIA CUDA execution have not yet been validated.
+
 ```bash
 git clone https://github.com/abdurad/TSAM.git
 cd TSAM
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
+# Install the GPU builds described below before installing the requirements.
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.12 and PyTorch 2.9.1. Install matching PyTorch, TorchVision, and TorchAudio builds for your CUDA or ROCm system.
+Install PyTorch 2.9.1, TorchVision 0.24.1, and TorchAudio 2.9.1 builds matching your GPU platform before running `pip install -r requirements.txt`. The tested AMD environment used ROCm 6.4; NVIDIA GPUs require CUDA builds.
+
+Run all commands below from the repository root (`TSAM/`). Paths and options are specified inside each script; edit them before running if your layout differs.
 
 ## Feature extraction
 
@@ -53,21 +58,17 @@ data/REFAVS/
 Extract text features for the complete metadata, using the revision associated with the released checkpoint:
 
 ```bash
-bash scripts/extract_text_features.sh \
-  --metadata data/REFAVS/metadata.csv --output-dir text_features \
-  --revision fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b --device cuda
+bash scripts/extract_text_features.sh
 ```
 
-The `--revision` value fixes the text encoder to the version used for the released checkpoint. `--device cuda` uses a CUDA or ROCm GPU; use `--device cpu` for CPU extraction.
+The script pins the text encoder revision used for the released checkpoint. It selects GPU extraction with `--device cuda`; edit this to `--device cpu` for CPU extraction.
 
 ### Audio feature extraction
 
 Extract audio features from the WAV files:
 
 ```bash
-bash scripts/extract_audio_features.sh \
-  --metadata data/REFAVS/metadata.csv \
-  --media-dir data/REFAVS/media --output-dir audio_features
+bash scripts/extract_audio_features.sh
 ```
 
 The audio extractor downloads the pretrained VGGish weights and saves ten 128-dimensional embeddings per clip to `audio_features/features/<media_id>/audio.npy`.
@@ -83,30 +84,31 @@ python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id=
 Evaluate on the seen, unseen, and null test splits:
 
 ```bash
-NUM_GPUS=1 bash scripts/evaluate_tsam.sh \
-  --checkpoint checkpoints/tsam_vit_b.pt \
-  --data-dir data/REFAVS --text-features-dir text_features \
-  --audio-features-dir audio_features \
-  --output-dir runs/evaluation
+NUM_GPUS=1 bash scripts/evaluate_tsam.sh
 ```
 
-<!-- Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
+<!--
+Results are saved to `runs/evaluation/metrics.json` using the Ref-AVS evaluation protocol.
 
 | Released checkpoint | Seen J (%) | Seen F | Unseen J (%) | Unseen F | Null S ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | TSAM (ViT-B) | 62.93 | 0.747 | 54.65 | 0.705 | 0.014 |
 
-The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017. -->
+The paper reports seen J/F of 43.43/0.568, unseen J/F of 54.58/0.664, and null S of 0.017.
+-->
 
 ## Training
 
 Download the original SAM ViT-B checkpoint (`sam_vit_b_01ec64.pth`) from the [official SAM repository](https://github.com/facebookresearch/segment-anything#model-checkpoints) and place it at `checkpoints/sam_vit_b_01ec64.pth`. Set Ref-AVS dataset and feature paths in [configs/tsam.yaml](configs/tsam.yaml).
 
+Training uses **eight AMD GPUs in a distributed setup**, as described in Section 4.3 of the paper. To match the released training setup, keep the defaults in `configs/tsam.yaml` (15 epochs, batch size 1 per GPU, seed 42) and launch:
+
 ```bash
-NUM_GPUS=8 bash scripts/train_tsam.sh --output-dir runs/train
+NUM_GPUS=8 bash scripts/train_tsam.sh
 ```
 
-Code is coming soon.
+For one GPU, use `NUM_GPUS=1 bash scripts/train_tsam.sh`. This code path is supported, but a full single-GPU training run has not been validated. It changes the effective batch size and does not match the eight-AMD-GPU training setup.
+
 
 ## Acknowledgements
 
