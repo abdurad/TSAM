@@ -33,9 +33,6 @@ source .venv/bin/activate
 ## Requirements:
 pip install -r requirements.txt
 ```
-
-Install PyTorch 2.9.1, TorchVision 0.24.1, and TorchAudio 2.9.1 builds matching your GPU platform before running `pip install -r requirements.txt`. The tested AMD environment used ROCm 6.4; NVIDIA GPUs require CUDA builds.
-
 Run all commands below from the repository root (`TSAM/`). Paths and options are specified inside each script; edit them before running if your layout differs.
 
 ## Feature extraction
