@@ -26,7 +26,8 @@ This is the official implementation of **TSAM: Temporal SAM Augmented with Multi
 -->
 ## Installation
 
-> Dependency security updates are under review. Compatibility testing of patched versions is ongoing; the original training environment is documented for reproducibility.
+> The reported results were obtained with PyTorch 2.9.1+rocm6.4, TorchVision 0.24.1, TorchAudio 2.9.1, Pillow 12.1.1, and Transformers 4.57.6. The updated requirements use PyTorch 2.13.0, TorchVision 0.28.0, TorchAudio 2.11.1, Pillow 13.0.0, and Transformers 5.10.0 for security updates and compatibility.
+
 
 ```bash
 git clone https://github.com/abdurad/TSAM.git
@@ -111,6 +112,8 @@ We thank the authors of [Ref-AVS](https://github.com/GeWu-Lab/Ref-AVS) for makin
 ## License
 
 The implementation is released under the [Apache License 2.0](LICENSE). Upstream components retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md) and [licenses](licenses/). The project website retains its separate attribution and license notice.
+
+Use this software at your own risk. No security warranty is provided. To the extent permitted by applicable law, the authors disclaim liability for security-related harm under the [Apache 2.0 license](LICENSE).
 
 ## Citation
 
