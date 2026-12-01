@@ -26,7 +26,7 @@ This is the official implementation of **TSAM: Temporal SAM Augmented with Multi
 -->
 ## Installation
 
-> **Security notice:** Dependency security updates are under review. Compatibility testing of patched versions is ongoing; the original training environment is documented for reproducibility.
+> Dependency security updates are under review. Compatibility testing of patched versions is ongoing; the original training environment is documented for reproducibility.
 
 ```bash
 git clone https://github.com/abdurad/TSAM.git
