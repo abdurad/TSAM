@@ -73,7 +73,15 @@ bash scripts/extract_audio_features.sh
 Download the TSAM checkpoint from [Hugging Face](https://huggingface.co/abdurad/TSAM):
 
 ```bash
-python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='abdurad/TSAM', filename='tsam_vit_b.pt', local_dir='checkpoints')"
+python - <<'PYTHON'
+from huggingface_hub import hf_hub_download
+
+hf_hub_download(
+    repo_id="abdurad/TSAM",
+    filename="tsam_vit_b.pt",
+    local_dir="checkpoints",
+)
+PYTHON
 ```
 
 Evaluate on the seen, unseen, and null test splits:
