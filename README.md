@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="static/images/tsam-logo-transparent.png" alt="TSAM logo" width="160">
 
 ### Temporal SAM Augmented with Multimodal Prompts<br>for Referring Audio-Visual Segmentation
 
